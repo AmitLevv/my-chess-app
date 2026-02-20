@@ -1,0 +1,56 @@
+.friends-page {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: #e8e8e8;
+}
+
+.friends-page h1 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+}
+
+.add-friend-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.add-friend-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.add-friend-form .btn {
+  white-space: nowrap;
+}
+
+.friend-message {
+  margin: 0 0 1rem 0;
+  color: #93c5fd;
+  font-size: 0.9rem;
+}
+
+.friends-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.friend-item {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.friend-username {
+  font-weight: 600;
+  color: #e8e8e8;
+}

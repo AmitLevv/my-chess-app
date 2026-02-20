@@ -1,0 +1,43 @@
+.my-games-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: #e8e8e8;
+}
+
+.my-games-page h1 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+}
+
+.games-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.game-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.game-result {
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+.game-meta {
+  font-size: 0.85rem;
+  color: #a0aec0;
+}
+
+.error-msg {
+  color: #f87171;
+  margin: 0.5rem 0;
+}

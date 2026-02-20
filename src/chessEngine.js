@@ -99,7 +99,7 @@ export function getComputerMove(fen, level, options = {}) {
   const { lastComputerMove, log } = options;
   const game = new Chess(fen);
   let moves = game.moves({ verbose: true });
-  if (moves.length === 0) return { move: null, logEntry: { level, message: 'אין מסעים' } };
+  if (moves.length === 0) return { move: null, logEntry: { level, message: 'No moves' } };
 
   const beforeFilter = moves.length;
   moves = filterPointlessMoves(moves, lastComputerMove);
@@ -142,7 +142,7 @@ export function getComputerMove(fen, level, options = {}) {
 }
 
 export const DIFFICULTY_LEVELS = [
-  { id: 'easy', label: 'קל', description: 'מסעים אקראיים' },
-  { id: 'medium', label: 'בינוני', description: 'חושב 2 מסעים קדימה' },
-  { id: 'hard', label: 'קשה', description: 'חושב 4 מסעים קדימה' },
+  { id: 'easy', label: 'Easy', description: 'Random moves' },
+  { id: 'medium', label: 'Medium', description: 'Looks 2 moves ahead' },
+  { id: 'hard', label: 'Hard', description: 'Looks 4 moves ahead' },
 ];

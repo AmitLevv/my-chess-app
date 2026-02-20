@@ -1,32 +1,42 @@
-# ♟️ השחמט של עמית / Amit's Chess
-
-אפליקציית שחמט בדפדפן – משחק נגד מחשב עם שלוש רמות קושי, מנוע מינימקס, ולוג מנוע לניתוח.
+# ♟️ Amit's Chess
 
 A browser chess app — play against the computer with three difficulty levels, minimax engine, and engine logging.
 
 ---
 
-## תכונות / Features
+## Features
 
-- **משחק נגד מחשב** – אתה בלבן, המחשב בשחור  
-- **שלוש רמות קושי** – קל (אקראי), בינוני (עומק 2), קשה (עומק 4)  
-- **מנוע מינימקס עם Alpha-Beta** – המחשב לא מבצע מסעים "הפוכים" (ימנה-שמאלה)  
-- **הכתרה** – בחירת כלי בעת קידום רגלי  
-- **לוג מנוע** – צפייה בציון, עומק ומסעים שנבחנו (בממשק ובקונסול)  
-- **ממשק עברי** – הודעות סיום משחק, תור, היסטוריית מסעים  
+- **Users** — Sign up / sign in (Supabase Auth), profile with username
+- **Play vs computer** — You play white, computer plays black
+- **My Games** — Save games and view history per user
+- **Friends** — Add friends by username, list friends
+- **Three difficulty levels** — Easy, Medium, Hard (minimax + Alpha-Beta)
+- **Promotion** — Choose piece when promoting a pawn
+- **English UI** — Navigation, messages, move history
 
 ---
 
-## התקנה והרצה / Setup
+## Setup
 
 ```bash
 npm install
 npm run dev
 ```
 
-נפתח בכתובת: `http://localhost:5173`
+Open at `http://localhost:5173`
 
-בנייה לפרודקשן:
+**Enable users + save games and friends (optional):**
+
+1. Create a project at [Supabase](https://supabase.com).
+2. Run `supabase/schema.sql` in the project’s SQL Editor.
+3. Create a `.env` file in the project root (see `.env.example`):
+   - `VITE_SUPABASE_URL` — project URL
+   - `VITE_SUPABASE_ANON_KEY` — anon key from Settings → API
+4. Restart `npm run dev`.
+
+Without Supabase the app runs in guest mode (play only, no save or friends).
+
+Production build:
 
 ```bash
 npm run build
@@ -35,38 +45,42 @@ npm run preview
 
 ---
 
-## טכנולוגיות / Tech Stack
+## Tech Stack
 
 | | |
 |---|---|
 | **React** | UI |
 | **Vite** | Build & dev server |
-| **chess.js** | לוגיקת שחמט, חוקים, FEN |
-| **react-chessboard** | לוח גרירה-והנחה |
+| **chess.js** | Chess logic, rules, FEN |
+| **react-chessboard** | Drag-and-drop board |
+| **Supabase** | Auth + DB (profiles, games, friends) |
+| **react-router-dom** | Routing |
 
-מנוע השחמט (מינימקס + Alpha-Beta) ממומש ב-`src/chessEngine.js`.
+Chess engine (minimax + Alpha-Beta) in `src/chessEngine.js`.
 
 ---
 
-## מבנה הפרויקט / Project Structure
+## Project Structure
 
 ```
 src/
-  App.jsx       # לוח, תור, רמות קושי, לוג, הכתרה
-  App.css       # עיצוב
-  chessEngine.js # מנוע: הערכה, מינימקס, סינון מסע הפוך
-  main.jsx
-  index.css
+  App.jsx           # Router + Layout
+  components/       # Layout, nav
+  contexts/         # AuthContext (Supabase)
+  pages/            # GamePage, AuthPage, MyGamesPage, FriendsPage
+  lib/supabase.js   # Supabase client
+  chessEngine.js    # Minimax engine
+supabase/schema.sql # Tables: profiles, games, friends
 ```
 
 ---
 
-## העלאה ל-GitHub / Push to GitHub
+## Push to GitHub
 
-1. **צור ריפו חדש ב-GitHub**  
-   GitHub → New repository → שם (למשל `my-chess-app`) → Create (בלי README / .gitignore).
+1. **Create a new repo on GitHub**  
+   GitHub → New repository → name (e.g. `my-chess-app`) → Create (no README / .gitignore).
 
-2. **בתיקיית הפרויקט** (אם עדיין אין git):
+2. **In the project folder** (if git not initialized yet):
 
    ```bash
    cd my-chess-app
@@ -78,9 +92,9 @@ src/
    git push -u origin main
    ```
 
-   החלף `YOUR_USERNAME` בשם המשתמש שלך ב-GitHub.
+   Replace `YOUR_USERNAME` with your GitHub username.
 
-3. **אם כבר יש git** (רק להוסיף remote ולדחוף):
+3. **If git already exists** (just add remote and push):
 
    ```bash
    git remote add origin https://github.com/YOUR_USERNAME/my-chess-app.git
@@ -90,6 +104,6 @@ src/
 
 ---
 
-## רישיון / License
+## License
 
 MIT.
